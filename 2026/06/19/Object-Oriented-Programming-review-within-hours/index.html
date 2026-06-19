@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"silent-sure.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"utteranc","storage":true,"lazyload":false,"nav":null,"activeClass":"utteranc"},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="考试时间：2026.06.17 10:30 ~ 12:30开始复习时间：2026.06.16 17:00七小时能速通成功吗？ 考前必看 整型提升及其他隐式转换 优先级 重载决议规则  4.3 变量的局部性 局部变量：在复合语句中定义的变量，只能在定义它们的复合语句中使用。 全局变量：在函数外部定义的变量，一般能被程序中的所有函数访问。 变量定义与变量声明的区别 变量定义会为变量分配空间，变量声明不">
+<meta property="og:type" content="article">
+<meta property="og:title" content="面向对象程序设计期末速通">
+<meta property="og:url" content="https://silent-sure.github.io/2026/06/19/Object-Oriented-Programming-review-within-hours/index.html">
+<meta property="og:site_name" content="Silent-Sure">
+<meta property="og:description" content="考试时间：2026.06.17 10:30 ~ 12:30开始复习时间：2026.06.16 17:00七小时能速通成功吗？ 考前必看 整型提升及其他隐式转换 优先级 重载决议规则  4.3 变量的局部性 局部变量：在复合语句中定义的变量，只能在定义它们的复合语句中使用。 全局变量：在函数外部定义的变量，一般能被程序中的所有函数访问。 变量定义与变量声明的区别 变量定义会为变量分配空间，变量声明不">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-06-19T13:50:39.000Z">
+<meta property="article:modified_time" content="2026-06-19T14:04:01.580Z">
+<meta property="article:author" content="silent-sure">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://silent-sure.github.io/2026/06/19/Object-Oriented-Programming-review-within-hours/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>面向对象程序设计期末速通 | Silent-Sure</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">Silent-Sure</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">姑妄言之，姑妄听之</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-link">
+
+    <a href="/links/" rel="section"><i class="fa fa-link fa-fw"></i>友链</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://silent-sure.github.io/2026/06/19/Object-Oriented-Programming-review-within-hours/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="silent-sure">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Silent-Sure">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          面向对象程序设计期末速通
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-06-19 21:50:39 / 修改时间：22:04:01" itemprop="dateCreated datePublished" datetime="2026-06-19T21:50:39+08:00">2026-06-19</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p><em>考试时间：2026.06.17 10:30 ~ 12:30</em><br><em>开始复习时间：2026.06.16 17:00</em><br><em>七小时能速通成功吗？</em></p>
+<h3 id="考前必看"><a href="#考前必看" class="headerlink" title="考前必看"></a>考前必看</h3><ul>
+<li>整型提升及其他隐式转换</li>
+<li>优先级</li>
+<li>重载决议规则</li>
+</ul>
+<h3 id="4-3-变量的局部性"><a href="#4-3-变量的局部性" class="headerlink" title="4.3 变量的局部性"></a>4.3 变量的局部性</h3><ul>
+<li>局部变量：在复合语句中定义的变量，只能在定义它们的复合语句中使用。</li>
+<li>全局变量：在函数外部定义的变量，一般能被程序中的所有函数访问。</li>
+<li>变量定义与变量声明的区别<ol>
+<li>变量定义会为变量分配空间，变量声明不会。</li>
+<li>变量定义会给变量赋初值，变量声明不会。</li>
+<li>在整个程序中，一个变量的定义只能有一个，而一个变量的声明可以有多个。</li>
+</ol>
+</li>
+<li>生存期：变量在程序运行时占有内存空间的时间段。</li>
+<li>不同类型的生存期<ul>
+<li>静态生存期：内存空间从程序开始执行时就进行分配，直到程序结束时才收回分配给它们的内存空间。</li>
+<li>自动生存期：内存空间在程序执行到定义它们的复合语句时才分配，当该复合语句执行结束时，分配的内存空间被收回。</li>
+<li>动态生存期：内存空间需要在程序中通过 <code>new</code> 或 <code>malloc()</code> 来分配并用 <code>delete</code> 或 <code>free()</code> 来收回。</li>
+</ul>
+</li>
+<li><code>static</code> 局部变量的特点：其值在函数的多次调用之间能够保留。</li>
+<li>内存的四个区<ul>
+<li>静态数据区：用于全局变量、<code>static</code> 局部变量和某些常量的内存分配。</li>
+<li>代码区：存放函数的代码。</li>
+<li>栈区：用于非 <code>static</code> 局部变量、函数参数和函数调用相关信息的内存分配。</li>
+<li>堆区：用于动态变量的内存分配。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-4-程序的多模块结构"><a href="#4-4-程序的多模块结构" class="headerlink" title="4.4 程序的多模块结构"></a>4.4 程序的多模块结构</h3><ul>
+<li>模块：对程序的逻辑单位进行分组的设计理念。一个模块由一组相关的程序实体的定义构成。</li>
+<li>内聚性：模块内部各个实体之间的关联程度。</li>
+<li>耦合度：各个模块之间的依赖程度。</li>
+<li>模块接口：模块的一部分，给出在本模块中定义的、提供给其他模块使用的程序实体的定义和声明。</li>
+<li>模块实现：模块的一部分，给出模块中所有程序实体的定义。</li>
+<li>作用域：一个标识符所标识的程序实体在程序中能被访问的代码段。</li>
+<li>局部作用域：局部常量名、局部变量名以及函数的形参名所具有的作用域，其范围为复合语句中从标识符的定义点开始到复合语句结束之间。</li>
+<li>全局作用域：全局变量名、函数名和全局类名一般具有的作用域，其范围为程序的所有模块。</li>
+<li>文件作用域：声明时加上了 <code>static</code> 修饰符的全局标识符以及代表常量或内联函数的全局标识符所具有的作用域，其范围为当前文件。<ul>
+<li>注意这并不使一些 <code>extern</code> 不再必要。</li>
+</ul>
+</li>
+<li>函数作用域：语句标号所具有的作用域，其范围为当前函数的整个函数体。</li>
+<li>函数原型作用域：函数形参所具有的作用域，其范围为当前声明的函数原型。</li>
+<li>名字空间：C++ 中为避免名字冲突而提供的一种作用域。在名字空间中定义的全局标识符，其作用域为该名字空间；在名字空间外部需要使用该名字空间中定义的全局标识符时，需要用该名字空间的名字和域解析符 <code>::</code> 进行修饰。</li>
+</ul>
+<h3 id="4-6-C-函数的进一步讨论"><a href="#4-6-C-函数的进一步讨论" class="headerlink" title="4.6 C++ 函数的进一步讨论"></a>4.6 C++ 函数的进一步讨论</h3><ul>
+<li>内联函数：定义时以 <code>inline</code> 修饰的函数；该修饰符建议编译程序把函数体展开到调用点。</li>
+<li>函数重载：C++ 提供的一种机制：允许在一个作用域中给不同的函数取相同的名字，它们应有不同的参数。<ul>
+<li>一般用于功能相同而参数不同的函数的定义。</li>
+</ul>
+</li>
+</ul>
+<h3 id="5-1-枚举类型"><a href="#5-1-枚举类型" class="headerlink" title="5.1 枚举类型"></a>5.1 枚举类型</h3><ul>
+<li>枚举类型：C++ 中一种由用户自定义的简单数据类型。<ul>
+<li>定义格式：<code>enum &lt;枚举类型名&gt; {&lt;枚举值表&gt;};</code>。</li>
+<li>整型到枚举类型没有隐式转换。</li>
+<li>但枚举类型值可进行算术运算，运算结果为整型；也可进行比较运算。</li>
+</ul>
+</li>
+</ul>
+<h3 id="5-3-结构类型"><a href="#5-3-结构类型" class="headerlink" title="5.3 结构类型"></a>5.3 结构类型</h3><ul>
+<li>结构类型：C++ 中的一种用户自定义类型，表示由固定多个类型可以不同的元素所构成的复合数据。<ul>
+<li>定义格式：<code>struct &lt;结构类型名&gt; {&lt;成员表&gt;};</code>。</li>
+</ul>
+</li>
+</ul>
+<h3 id="5-5-指针类型"><a href="#5-5-指针类型" class="headerlink" title="5.5 指针类型"></a>5.5 指针类型</h3><ul>
+<li>指针类型：C++ 中表示内存地址的类型。</li>
+<li><code>const</code> 指针：无法通过它修改指向的对象的指针。<ul>
+<li><code>const</code> 指针到和它指向同一个类型的非 <code>const</code> 指针没有隐式转换，但可以强制转换。</li>
+</ul>
+</li>
+<li>动态变量：在程序运行时由程序根据需要从堆区申请内存而创建的变量。</li>
+<li>创建动态变量的三种方式<ol>
+<li><code>new &lt;类型名&gt;</code>。</li>
+<li><code>new &lt;类型名&gt;[&lt;整型表达式&gt;]</code>。</li>
+<li><code>(int*)std::malloc(size)</code>。</li>
+</ol>
+</li>
+<li>撤销动态变量的三种方式<ol>
+<li><code>delete &lt;指针变量&gt;</code>。</li>
+<li><code>delete[] &lt;指针变量&gt;</code>。</li>
+<li><code>free(p)</code>。</li>
+</ol>
+</li>
+<li><code>new</code> 会调用构造函数，<code>malloc()</code> 不会；<code>delete</code> 会调用析构函数，<code>free()</code> 不会。</li>
+<li>悬浮指针：指向一个无效空间的指针。</li>
+<li>内存泄漏：一个对象仍在占用内存空间但不再能够访问的现象。</li>
+</ul>
+<h3 id="5-6-引用类型"><a href="#5-6-引用类型" class="headerlink" title="5.6 引用类型"></a>5.6 引用类型</h3><ul>
+<li>引用类型：C++ 中用来给已有的对象取别名的类型。</li>
+<li><code>const</code> 引用：无法通过它修改被引用的对象的引用。<ul>
+<li><code>const</code> 引用到和它引用同一个类型的非 <code>const</code> 引用没有隐式转换，但可以强制转换。</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-1-数据抽象概述"><a href="#6-1-数据抽象概述" class="headerlink" title="6.1 数据抽象概述"></a>6.1 数据抽象概述</h3><ul>
+<li>对象：对象是由数据及能对其实施的操作所构成的封装体。</li>
+<li>类：描述一组相同特征的对象的类型。</li>
+<li>继承：OOP 中代码复用的重要机制，即定义类时先把已有类的一些特征描述包含进来再定义新的特征。</li>
+<li>多态：OOP 的重要概念，包含对象类型的多态、对象标识的多态、消息的多态、重载、泛型等机制。<ul>
+<li>对象类型的多态：子类对象既属于子类，也属于父类。</li>
+<li>对象标识的多态：父类的引用/指针可引用/指向子类对象。</li>
+<li>消息的多态：父类和子类对同一个消息有不同的解释。</li>
+</ul>
+</li>
+<li>绑定：确定对多态元素的某个使用是多态元素的哪一种形式的过程。<ul>
+<li>静态/前期绑定：编译时刻进行的绑定。</li>
+<li>动态/后期/延迟绑定：运行时的绑定。</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-2-类"><a href="#6-2-类" class="headerlink" title="6.2 类"></a>6.2 类</h3><ul>
+<li>类：C++ 的一种用户自定义类型，用来进行 OOP。<ul>
+<li>定义格式：<code>class &lt;类名&gt; {&lt;成员描述};</code>。</li>
+<li>成员包括数据成员和成员函数。</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-4-构造函数"><a href="#6-4-构造函数" class="headerlink" title="6.4 构造函数"></a>6.4 构造函数</h3><ul>
+<li>构造函数：C++ 中进行对象初始化的特殊成员函数，在创建对象时自动调用。</li>
+<li>成员初始化的次序是类定义中的说明次序。</li>
+<li>创建包含成员对象的类的对象时，先执行成员对象类的构造函数，再执行本身类的构造函数。</li>
+<li>一个类若包含多个成员对象，这些对象的初始化次序按它们在类中的说明次序（而不是成员初始化表的次序）进行。</li>
+<li>拷贝构造函数：用同类型的对象对对象进行初始化一种特殊的构造函数，其签名为 <code>A(const A&amp;);</code>。<ul>
+<li>函数签名中的 <code>const</code> 不是必须的。</li>
+<li>在三种情况下会调用：<ol>
+<li>用同类型的对象对对象进行初始化时。</li>
+<li>将对象作为值参数传给函数时。</li>
+<li>把对象作为值返回时。</li>
+</ol>
+<ul>
+<li>系统提供的隐式拷贝构造函数会调用成员对象的拷贝构造函数，但自定义的拷贝构造函数不会调用成员对象的拷贝构造函数。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>有时候必须自定义拷贝构造函数，例如当有成员是表示某个对象的指针时。</li>
+<li>析构函数：C++ 中进行对象消亡前处理的特殊成员函数，在对象消亡前自动调用。</li>
+<li>包含成员对象的类的对象消亡前，先执行本身类的析构函数，再执行成员对象类的析构函数。</li>
+</ul>
+<h3 id="6-6-对象与类的进一步讨论"><a href="#6-6-对象与类的进一步讨论" class="headerlink" title="6.6 对象与类的进一步讨论"></a>6.6 对象与类的进一步讨论</h3><ul>
+<li><code>const</code> 成员函数：不改变数据成员的成员函数，通过加修饰符 <code>const</code> 声明。</li>
+<li><code>const</code> 对象只能调用 <code>const</code> 成员函数。</li>
+<li><code>const</code> 成员函数放在类外定义时，函数声明和定义都要加上 <code>const</code>。</li>
+<li><code>static</code> 数据成员：对类的所有对象只有一个拷贝的数据成员，通过加 <code>static</code> 修饰符声明。<ul>
+<li>在类内声明但在类外部初始化（初始化时不加 <code>static</code> 修饰符）；但类型为整型和枚举型时，可在类内初始化。</li>
+<li>可通过对象名或类名访问。</li>
+</ul>
+</li>
+<li><code>static</code> 成员函数：只能访问 <code>static</code> 成员且不能访问 <code>this</code> 指针的成员函数，通过加 <code>static</code> 修饰符声明。<ul>
+<li>可通过对象名或类名访问。</li>
+</ul>
+</li>
+<li>友元：类中被指定为可访问该类的私有或保护成员的程序实体（全局函数、类或类的成员函数）。<ul>
+<li>声明格式：<code>friend &lt;该实体的声明&gt;</code>。 </li>
+</ul>
+</li>
+</ul>
+<h3 id="6-7-运算符重载"><a href="#6-7-运算符重载" class="headerlink" title="6.7 运算符重载"></a>6.7 运算符重载</h3><ul>
+<li>运算符重载的两种方式：以成员函数形式重载、以全局（通常是友元）函数形式重载。</li>
+<li>不能重载的运算符：<code>.</code>、<code>.*</code>、<code>? :</code>、<code>::</code>、<code>sizeof</code>。</li>
+<li>注意运算符的返回值何时应为引用。</li>
+<li>为 <code>++</code> 和 <code>--</code> 的后置用法设置专门的重载：<code>const A operator++(int) { ... }</code></li>
+<li>C++ 的隐式赋值运算符会调用成员对象的赋值运算符重载函数。</li>
+<li>有时候必须重载赋值运算符。</li>
+<li>类成员访问操作符 <code>-&gt;</code> 的重载：返回值是当前类的指针。重载后，<code>a-&gt;f()</code> 相当于 <code>a.operator-&gt;()-&gt;f()</code>。</li>
+<li>如果两个类型可以互相转换，在隐式转换时会有歧义。此时需要把某个构造函数声明为 <code>explicit</code>，禁止将其用于隐式转换。</li>
+</ul>
+<h3 id="7-2-单继承"><a href="#7-2-单继承" class="headerlink" title="7.2 单继承"></a>7.2 单继承</h3><ul>
+<li>继承方式：<code>private</code> 成员永远变成隐藏成员；其他成员的访问控制变为其原来的访问控制与继承方式的字面意思之间更受限的那个。<ul>
+<li>访问控制符的调整：<code>&lt;访问控制符&gt;: &lt;基类名&gt;::&lt;基类成员名列表&gt;;</code>。</li>
+</ul>
+</li>
+<li>定义派生类时基类必须完全。</li>
+<li>友元关系不继承。</li>
+<li>在派生类中访问基类的同名成员，要加基类名受限符；即使是同名但参数不同的成员函数也是如此。</li>
+<li>如果一个类 D 既有基类 B、又有成员对象类 M，则<ul>
+<li>在创建 D 类对象时，构造函数的执行次序为 B、M、D。</li>
+<li>当 D 类的对象消亡时，析构函数的执行次序为 D、M、B。</li>
+</ul>
+</li>
+<li>派生类的隐式拷贝构造函数会调用基类的拷贝构造函数；派生类自定义拷贝构造函数在默认情况下则调用基类的默认构造函数。</li>
+<li>派生类的隐式赋值操作符会调用基类的赋值操作符。</li>
+</ul>
+<h3 id="7-3-消息的动态绑定"><a href="#7-3-消息的动态绑定" class="headerlink" title="7.3 消息的动态绑定"></a>7.3 消息的动态绑定</h3><ul>
+<li>虚函数：C++ 中用来实现消息的动态绑定的机制。如果基类中的一个成员函数如果被定义成虚函数，则在派生类中定义的、与之具有相同型构的成员函数会覆盖该成员函数。</li>
+<li>只要在基类中说明了虚函数，在派生类、派生类的派生类……中，同型构的成员函数自动称为虚函数。</li>
+<li>构造函数和析构函数对虚函数的调用不进行动态绑定。</li>
+<li>纯虚函数：只给出函数声明、不给出实现的虚函数。<ul>
+<li>包含纯虚函数的类称为抽象类，不可用于创建对象。</li>
+</ul>
+</li>
+</ul>
+<h3 id="7-4-多继承"><a href="#7-4-多继承" class="headerlink" title="7.4 多继承"></a>7.4 多继承</h3><ul>
+<li>多继承声明中基类的声明次序决定：<ul>
+<li>基类构造函数、析构函数的调用次序。</li>
+<li>对基类数据成员的存储安排。</li>
+</ul>
+</li>
+<li>多继承可能出现名冲突。解决办法是采用基类名修饰的访问。</li>
+<li>解决重复继承：虚基类。</li>
+<li>包含虚基类的类，虚基类的构造函数由最新派生出的类的构造函数直接调用，且优先于非虚基类的构造函数执行。</li>
+</ul>
+<h3 id="10-1-泛型"><a href="#10-1-泛型" class="headerlink" title="10.1 泛型"></a>10.1 泛型</h3><ul>
+<li>泛性：一个程序实体能对多种类型的数据进行操作或描述的特性。</li>
+<li>泛型程序设计：基于具有泛性的程序实体进行程序设计的技术。</li>
+<li>模板：一段程序代码，它带有类型参数，在程序中可以通过给这些参数提供一些类型来得到针对不同类型的具体代码。</li>
+</ul>
+<h3 id="10-3-迭代器"><a href="#10-3-迭代器" class="headerlink" title="10.3 迭代器"></a>10.3 迭代器</h3><ul>
+<li>迭代器的类型<ul>
+<li>输出迭代器</li>
+<li>输入迭代器</li>
+<li>前向迭代器</li>
+<li>双向迭代器</li>
+<li>随机访问迭代器</li>
+</ul>
+</li>
+</ul>
+<h3 id="8-输入输出"><a href="#8-输入输出" class="headerlink" title="8 输入输出"></a>8 输入输出</h3><p>随便看看得了。</p>
+<h3 id="9-异常处理"><a href="#9-异常处理" class="headerlink" title="9 异常处理"></a>9 异常处理</h3><p>随便看看得了。</p>
+<h3 id="考后记"><a href="#考后记" class="headerlink" title="考后记"></a><em>考后记</em></h3><p><em>两道编程题来不及写，哈哈。估分 80，应该是无缘 4.0 了。</em></p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/02/16/YiSi-2025-recap/" rel="prev" title="乙巳（2025）年终总结">
+      <i class="fa fa-chevron-left"></i> 乙巳（2025）年终总结
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+    
+  
+  <div class="comments">
+  <script src="https://utteranc.es/client.js" repo="silent-sure/Blog-Comments-utterances" issue-term="pathname" theme="github-light" crossorigin="anonymous" async></script>
+  </div>
+  
+  
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%83%E5%89%8D%E5%BF%85%E7%9C%8B"><span class="nav-number">1.</span> <span class="nav-text">考前必看</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E5%8F%98%E9%87%8F%E7%9A%84%E5%B1%80%E9%83%A8%E6%80%A7"><span class="nav-number">2.</span> <span class="nav-text">4.3 变量的局部性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-4-%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%A4%9A%E6%A8%A1%E5%9D%97%E7%BB%93%E6%9E%84"><span class="nav-number">3.</span> <span class="nav-text">4.4 程序的多模块结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-6-C-%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%9B%E4%B8%80%E6%AD%A5%E8%AE%A8%E8%AE%BA"><span class="nav-number">4.</span> <span class="nav-text">4.6 C++ 函数的进一步讨论</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E6%9E%9A%E4%B8%BE%E7%B1%BB%E5%9E%8B"><span class="nav-number">5.</span> <span class="nav-text">5.1 枚举类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-%E7%BB%93%E6%9E%84%E7%B1%BB%E5%9E%8B"><span class="nav-number">6.</span> <span class="nav-text">5.3 结构类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-5-%E6%8C%87%E9%92%88%E7%B1%BB%E5%9E%8B"><span class="nav-number">7.</span> <span class="nav-text">5.5 指针类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-6-%E5%BC%95%E7%94%A8%E7%B1%BB%E5%9E%8B"><span class="nav-number">8.</span> <span class="nav-text">5.6 引用类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E6%95%B0%E6%8D%AE%E6%8A%BD%E8%B1%A1%E6%A6%82%E8%BF%B0"><span class="nav-number">9.</span> <span class="nav-text">6.1 数据抽象概述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E7%B1%BB"><span class="nav-number">10.</span> <span class="nav-text">6.2 类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-4-%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="nav-number">11.</span> <span class="nav-text">6.4 构造函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-6-%E5%AF%B9%E8%B1%A1%E4%B8%8E%E7%B1%BB%E7%9A%84%E8%BF%9B%E4%B8%80%E6%AD%A5%E8%AE%A8%E8%AE%BA"><span class="nav-number">12.</span> <span class="nav-text">6.6 对象与类的进一步讨论</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-7-%E8%BF%90%E7%AE%97%E7%AC%A6%E9%87%8D%E8%BD%BD"><span class="nav-number">13.</span> <span class="nav-text">6.7 运算符重载</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E5%8D%95%E7%BB%A7%E6%89%BF"><span class="nav-number">14.</span> <span class="nav-text">7.2 单继承</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-3-%E6%B6%88%E6%81%AF%E7%9A%84%E5%8A%A8%E6%80%81%E7%BB%91%E5%AE%9A"><span class="nav-number">15.</span> <span class="nav-text">7.3 消息的动态绑定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-4-%E5%A4%9A%E7%BB%A7%E6%89%BF"><span class="nav-number">16.</span> <span class="nav-text">7.4 多继承</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-1-%E6%B3%9B%E5%9E%8B"><span class="nav-number">17.</span> <span class="nav-text">10.1 泛型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-3-%E8%BF%AD%E4%BB%A3%E5%99%A8"><span class="nav-number">18.</span> <span class="nav-text">10.3 迭代器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA"><span class="nav-number">19.</span> <span class="nav-text">8 输入输出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="nav-number">20.</span> <span class="nav-text">9 异常处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%80%83%E5%90%8E%E8%AE%B0"><span class="nav-number">21.</span> <span class="nav-text">考后记</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">silent-sure</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">13</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/silent-sure" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;silent-sure" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:storyteller@stu.xmu.edu.cn" title="E-Mail → mailto:storyteller@stu.xmu.edu.cn" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">silent-sure</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+</body>
+</html>
