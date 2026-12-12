@@ -333,289 +333,6 @@ mjx-container[display="true"] + br {
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://silent-sure.github.io/2026/06/19/Object-Oriented-Programming-review-within-hours/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="silent-sure">
-      <meta itemprop="description" content="">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Silent-Sure">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/06/19/Object-Oriented-Programming-review-within-hours/" class="post-title-link" itemprop="url">面向对象程序设计期末速通</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-              
-
-              <time title="创建时间：2026-06-19 21:50:39 / 修改时间：22:04:01" itemprop="dateCreated datePublished" datetime="2026-06-19T21:50:39+08:00">2026-06-19</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p><em>考试时间：2026.06.17 10:30 ~ 12:30</em><br><em>开始复习时间：2026.06.16 17:00</em><br><em>七小时能速通成功吗？</em></p>
-<h3 id="考前必看"><a href="#考前必看" class="headerlink" title="考前必看"></a>考前必看</h3><ul>
-<li>整型提升及其他隐式转换</li>
-<li>优先级</li>
-<li>重载决议规则</li>
-</ul>
-<h3 id="4-3-变量的局部性"><a href="#4-3-变量的局部性" class="headerlink" title="4.3 变量的局部性"></a>4.3 变量的局部性</h3><ul>
-<li>局部变量：在复合语句中定义的变量，只能在定义它们的复合语句中使用。</li>
-<li>全局变量：在函数外部定义的变量，一般能被程序中的所有函数访问。</li>
-<li>变量定义与变量声明的区别<ol>
-<li>变量定义会为变量分配空间，变量声明不会。</li>
-<li>变量定义会给变量赋初值，变量声明不会。</li>
-<li>在整个程序中，一个变量的定义只能有一个，而一个变量的声明可以有多个。</li>
-</ol>
-</li>
-<li>生存期：变量在程序运行时占有内存空间的时间段。</li>
-<li>不同类型的生存期<ul>
-<li>静态生存期：内存空间从程序开始执行时就进行分配，直到程序结束时才收回分配给它们的内存空间。</li>
-<li>自动生存期：内存空间在程序执行到定义它们的复合语句时才分配，当该复合语句执行结束时，分配的内存空间被收回。</li>
-<li>动态生存期：内存空间需要在程序中通过 <code>new</code> 或 <code>malloc()</code> 来分配并用 <code>delete</code> 或 <code>free()</code> 来收回。</li>
-</ul>
-</li>
-<li><code>static</code> 局部变量的特点：其值在函数的多次调用之间能够保留。</li>
-<li>内存的四个区<ul>
-<li>静态数据区：用于全局变量、<code>static</code> 局部变量和某些常量的内存分配。</li>
-<li>代码区：存放函数的代码。</li>
-<li>栈区：用于非 <code>static</code> 局部变量、函数参数和函数调用相关信息的内存分配。</li>
-<li>堆区：用于动态变量的内存分配。</li>
-</ul>
-</li>
-</ul>
-<h3 id="4-4-程序的多模块结构"><a href="#4-4-程序的多模块结构" class="headerlink" title="4.4 程序的多模块结构"></a>4.4 程序的多模块结构</h3><ul>
-<li>模块：对程序的逻辑单位进行分组的设计理念。一个模块由一组相关的程序实体的定义构成。</li>
-<li>内聚性：模块内部各个实体之间的关联程度。</li>
-<li>耦合度：各个模块之间的依赖程度。</li>
-<li>模块接口：模块的一部分，给出在本模块中定义的、提供给其他模块使用的程序实体的定义和声明。</li>
-<li>模块实现：模块的一部分，给出模块中所有程序实体的定义。</li>
-<li>作用域：一个标识符所标识的程序实体在程序中能被访问的代码段。</li>
-<li>局部作用域：局部常量名、局部变量名以及函数的形参名所具有的作用域，其范围为复合语句中从标识符的定义点开始到复合语句结束之间。</li>
-<li>全局作用域：全局变量名、函数名和全局类名一般具有的作用域，其范围为程序的所有模块。</li>
-<li>文件作用域：声明时加上了 <code>static</code> 修饰符的全局标识符以及代表常量或内联函数的全局标识符所具有的作用域，其范围为当前文件。<ul>
-<li>注意这并不使一些 <code>extern</code> 不再必要。</li>
-</ul>
-</li>
-<li>函数作用域：语句标号所具有的作用域，其范围为当前函数的整个函数体。</li>
-<li>函数原型作用域：函数形参所具有的作用域，其范围为当前声明的函数原型。</li>
-<li>名字空间：C++ 中为避免名字冲突而提供的一种作用域。在名字空间中定义的全局标识符，其作用域为该名字空间；在名字空间外部需要使用该名字空间中定义的全局标识符时，需要用该名字空间的名字和域解析符 <code>::</code> 进行修饰。</li>
-</ul>
-<h3 id="4-6-C-函数的进一步讨论"><a href="#4-6-C-函数的进一步讨论" class="headerlink" title="4.6 C++ 函数的进一步讨论"></a>4.6 C++ 函数的进一步讨论</h3><ul>
-<li>内联函数：定义时以 <code>inline</code> 修饰的函数；该修饰符建议编译程序把函数体展开到调用点。</li>
-<li>函数重载：C++ 提供的一种机制：允许在一个作用域中给不同的函数取相同的名字，它们应有不同的参数。<ul>
-<li>一般用于功能相同而参数不同的函数的定义。</li>
-</ul>
-</li>
-</ul>
-<h3 id="5-1-枚举类型"><a href="#5-1-枚举类型" class="headerlink" title="5.1 枚举类型"></a>5.1 枚举类型</h3><ul>
-<li>枚举类型：C++ 中一种由用户自定义的简单数据类型。<ul>
-<li>定义格式：<code>enum &lt;枚举类型名&gt; {&lt;枚举值表&gt;};</code>。</li>
-<li>整型到枚举类型没有隐式转换。</li>
-<li>但枚举类型值可进行算术运算，运算结果为整型；也可进行比较运算。</li>
-</ul>
-</li>
-</ul>
-<h3 id="5-3-结构类型"><a href="#5-3-结构类型" class="headerlink" title="5.3 结构类型"></a>5.3 结构类型</h3><ul>
-<li>结构类型：C++ 中的一种用户自定义类型，表示由固定多个类型可以不同的元素所构成的复合数据。<ul>
-<li>定义格式：<code>struct &lt;结构类型名&gt; {&lt;成员表&gt;};</code>。</li>
-</ul>
-</li>
-</ul>
-<h3 id="5-5-指针类型"><a href="#5-5-指针类型" class="headerlink" title="5.5 指针类型"></a>5.5 指针类型</h3><ul>
-<li>指针类型：C++ 中表示内存地址的类型。</li>
-<li><code>const</code> 指针：无法通过它修改指向的对象的指针。<ul>
-<li><code>const</code> 指针到和它指向同一个类型的非 <code>const</code> 指针没有隐式转换，但可以强制转换。</li>
-</ul>
-</li>
-<li>动态变量：在程序运行时由程序根据需要从堆区申请内存而创建的变量。</li>
-<li>创建动态变量的三种方式<ol>
-<li><code>new &lt;类型名&gt;</code>。</li>
-<li><code>new &lt;类型名&gt;[&lt;整型表达式&gt;]</code>。</li>
-<li><code>(int*)std::malloc(size)</code>。</li>
-</ol>
-</li>
-<li>撤销动态变量的三种方式<ol>
-<li><code>delete &lt;指针变量&gt;</code>。</li>
-<li><code>delete[] &lt;指针变量&gt;</code>。</li>
-<li><code>free(p)</code>。</li>
-</ol>
-</li>
-<li><code>new</code> 会调用构造函数，<code>malloc()</code> 不会；<code>delete</code> 会调用析构函数，<code>free()</code> 不会。</li>
-<li>悬浮指针：指向一个无效空间的指针。</li>
-<li>内存泄漏：一个对象仍在占用内存空间但不再能够访问的现象。</li>
-</ul>
-<h3 id="5-6-引用类型"><a href="#5-6-引用类型" class="headerlink" title="5.6 引用类型"></a>5.6 引用类型</h3><ul>
-<li>引用类型：C++ 中用来给已有的对象取别名的类型。</li>
-<li><code>const</code> 引用：无法通过它修改被引用的对象的引用。<ul>
-<li><code>const</code> 引用到和它引用同一个类型的非 <code>const</code> 引用没有隐式转换，但可以强制转换。</li>
-</ul>
-</li>
-</ul>
-<h3 id="6-1-数据抽象概述"><a href="#6-1-数据抽象概述" class="headerlink" title="6.1 数据抽象概述"></a>6.1 数据抽象概述</h3><ul>
-<li>对象：对象是由数据及能对其实施的操作所构成的封装体。</li>
-<li>类：描述一组相同特征的对象的类型。</li>
-<li>继承：OOP 中代码复用的重要机制，即定义类时先把已有类的一些特征描述包含进来再定义新的特征。</li>
-<li>多态：OOP 的重要概念，包含对象类型的多态、对象标识的多态、消息的多态、重载、泛型等机制。<ul>
-<li>对象类型的多态：子类对象既属于子类，也属于父类。</li>
-<li>对象标识的多态：父类的引用/指针可引用/指向子类对象。</li>
-<li>消息的多态：父类和子类对同一个消息有不同的解释。</li>
-</ul>
-</li>
-<li>绑定：确定对多态元素的某个使用是多态元素的哪一种形式的过程。<ul>
-<li>静态/前期绑定：编译时刻进行的绑定。</li>
-<li>动态/后期/延迟绑定：运行时的绑定。</li>
-</ul>
-</li>
-</ul>
-<h3 id="6-2-类"><a href="#6-2-类" class="headerlink" title="6.2 类"></a>6.2 类</h3><ul>
-<li>类：C++ 的一种用户自定义类型，用来进行 OOP。<ul>
-<li>定义格式：<code>class &lt;类名&gt; {&lt;成员描述};</code>。</li>
-<li>成员包括数据成员和成员函数。</li>
-</ul>
-</li>
-</ul>
-<h3 id="6-4-构造函数"><a href="#6-4-构造函数" class="headerlink" title="6.4 构造函数"></a>6.4 构造函数</h3><ul>
-<li>构造函数：C++ 中进行对象初始化的特殊成员函数，在创建对象时自动调用。</li>
-<li>成员初始化的次序是类定义中的说明次序。</li>
-<li>创建包含成员对象的类的对象时，先执行成员对象类的构造函数，再执行本身类的构造函数。</li>
-<li>一个类若包含多个成员对象，这些对象的初始化次序按它们在类中的说明次序（而不是成员初始化表的次序）进行。</li>
-<li>拷贝构造函数：用同类型的对象对对象进行初始化一种特殊的构造函数，其签名为 <code>A(const A&amp;);</code>。<ul>
-<li>函数签名中的 <code>const</code> 不是必须的。</li>
-<li>在三种情况下会调用：<ol>
-<li>用同类型的对象对对象进行初始化时。</li>
-<li>将对象作为值参数传给函数时。</li>
-<li>把对象作为值返回时。</li>
-</ol>
-<ul>
-<li>系统提供的隐式拷贝构造函数会调用成员对象的拷贝构造函数，但自定义的拷贝构造函数不会调用成员对象的拷贝构造函数。</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>有时候必须自定义拷贝构造函数，例如当有成员是表示某个对象的指针时。</li>
-<li>析构函数：C++ 中进行对象消亡前处理的特殊成员函数，在对象消亡前自动调用。</li>
-<li>包含成员对象的类的对象消亡前，先执行本身类的析构函数，再执行成员对象类的析构函数。</li>
-</ul>
-<h3 id="6-6-对象与类的进一步讨论"><a href="#6-6-对象与类的进一步讨论" class="headerlink" title="6.6 对象与类的进一步讨论"></a>6.6 对象与类的进一步讨论</h3><ul>
-<li><code>const</code> 成员函数：不改变数据成员的成员函数，通过加修饰符 <code>const</code> 声明。</li>
-<li><code>const</code> 对象只能调用 <code>const</code> 成员函数。</li>
-<li><code>const</code> 成员函数放在类外定义时，函数声明和定义都要加上 <code>const</code>。</li>
-<li><code>static</code> 数据成员：对类的所有对象只有一个拷贝的数据成员，通过加 <code>static</code> 修饰符声明。<ul>
-<li>在类内声明但在类外部初始化（初始化时不加 <code>static</code> 修饰符）；但类型为整型和枚举型时，可在类内初始化。</li>
-<li>可通过对象名或类名访问。</li>
-</ul>
-</li>
-<li><code>static</code> 成员函数：只能访问 <code>static</code> 成员且不能访问 <code>this</code> 指针的成员函数，通过加 <code>static</code> 修饰符声明。<ul>
-<li>可通过对象名或类名访问。</li>
-</ul>
-</li>
-<li>友元：类中被指定为可访问该类的私有或保护成员的程序实体（全局函数、类或类的成员函数）。<ul>
-<li>声明格式：<code>friend &lt;该实体的声明&gt;</code>。 </li>
-</ul>
-</li>
-</ul>
-<h3 id="6-7-运算符重载"><a href="#6-7-运算符重载" class="headerlink" title="6.7 运算符重载"></a>6.7 运算符重载</h3><ul>
-<li>运算符重载的两种方式：以成员函数形式重载、以全局（通常是友元）函数形式重载。</li>
-<li>不能重载的运算符：<code>.</code>、<code>.*</code>、<code>? :</code>、<code>::</code>、<code>sizeof</code>。</li>
-<li>注意运算符的返回值何时应为引用。</li>
-<li>为 <code>++</code> 和 <code>--</code> 的后置用法设置专门的重载：<code>const A operator++(int) { ... }</code></li>
-<li>C++ 的隐式赋值运算符会调用成员对象的赋值运算符重载函数。</li>
-<li>有时候必须重载赋值运算符。</li>
-<li>类成员访问操作符 <code>-&gt;</code> 的重载：返回值是当前类的指针。重载后，<code>a-&gt;f()</code> 相当于 <code>a.operator-&gt;()-&gt;f()</code>。</li>
-<li>如果两个类型可以互相转换，在隐式转换时会有歧义。此时需要把某个构造函数声明为 <code>explicit</code>，禁止将其用于隐式转换。</li>
-</ul>
-<h3 id="7-2-单继承"><a href="#7-2-单继承" class="headerlink" title="7.2 单继承"></a>7.2 单继承</h3><ul>
-<li>继承方式：<code>private</code> 成员永远变成隐藏成员；其他成员的访问控制变为其原来的访问控制与继承方式的字面意思之间更受限的那个。<ul>
-<li>访问控制符的调整：<code>&lt;访问控制符&gt;: &lt;基类名&gt;::&lt;基类成员名列表&gt;;</code>。</li>
-</ul>
-</li>
-<li>定义派生类时基类必须完全。</li>
-<li>友元关系不继承。</li>
-<li>在派生类中访问基类的同名成员，要加基类名受限符；即使是同名但参数不同的成员函数也是如此。</li>
-<li>如果一个类 D 既有基类 B、又有成员对象类 M，则<ul>
-<li>在创建 D 类对象时，构造函数的执行次序为 B、M、D。</li>
-<li>当 D 类的对象消亡时，析构函数的执行次序为 D、M、B。</li>
-</ul>
-</li>
-<li>派生类的隐式拷贝构造函数会调用基类的拷贝构造函数；派生类自定义拷贝构造函数在默认情况下则调用基类的默认构造函数。</li>
-<li>派生类的隐式赋值操作符会调用基类的赋值操作符。</li>
-</ul>
-<h3 id="7-3-消息的动态绑定"><a href="#7-3-消息的动态绑定" class="headerlink" title="7.3 消息的动态绑定"></a>7.3 消息的动态绑定</h3><ul>
-<li>虚函数：C++ 中用来实现消息的动态绑定的机制。如果基类中的一个成员函数如果被定义成虚函数，则在派生类中定义的、与之具有相同型构的成员函数会覆盖该成员函数。</li>
-<li>只要在基类中说明了虚函数，在派生类、派生类的派生类……中，同型构的成员函数自动称为虚函数。</li>
-<li>构造函数和析构函数对虚函数的调用不进行动态绑定。</li>
-<li>纯虚函数：只给出函数声明、不给出实现的虚函数。<ul>
-<li>包含纯虚函数的类称为抽象类，不可用于创建对象。</li>
-</ul>
-</li>
-</ul>
-<h3 id="7-4-多继承"><a href="#7-4-多继承" class="headerlink" title="7.4 多继承"></a>7.4 多继承</h3><ul>
-<li>多继承声明中基类的声明次序决定：<ul>
-<li>基类构造函数、析构函数的调用次序。</li>
-<li>对基类数据成员的存储安排。</li>
-</ul>
-</li>
-<li>多继承可能出现名冲突。解决办法是采用基类名修饰的访问。</li>
-<li>解决重复继承：虚基类。</li>
-<li>包含虚基类的类，虚基类的构造函数由最新派生出的类的构造函数直接调用，且优先于非虚基类的构造函数执行。</li>
-</ul>
-<h3 id="10-1-泛型"><a href="#10-1-泛型" class="headerlink" title="10.1 泛型"></a>10.1 泛型</h3><ul>
-<li>泛性：一个程序实体能对多种类型的数据进行操作或描述的特性。</li>
-<li>泛型程序设计：基于具有泛性的程序实体进行程序设计的技术。</li>
-<li>模板：一段程序代码，它带有类型参数，在程序中可以通过给这些参数提供一些类型来得到针对不同类型的具体代码。</li>
-</ul>
-<h3 id="10-3-迭代器"><a href="#10-3-迭代器" class="headerlink" title="10.3 迭代器"></a>10.3 迭代器</h3><ul>
-<li>迭代器的类型<ul>
-<li>输出迭代器</li>
-<li>输入迭代器</li>
-<li>前向迭代器</li>
-<li>双向迭代器</li>
-<li>随机访问迭代器</li>
-</ul>
-</li>
-</ul>
-<h3 id="8-输入输出"><a href="#8-输入输出" class="headerlink" title="8 输入输出"></a>8 输入输出</h3><p>随便看看得了。</p>
-<h3 id="9-异常处理"><a href="#9-异常处理" class="headerlink" title="9 异常处理"></a>9 异常处理</h3><p>随便看看得了。</p>
-<h3 id="考后记"><a href="#考后记" class="headerlink" title="考后记"></a><em>考后记</em></h3><p><em>两道编程题来不及写，哈哈。估分 80，应该是无缘 4.0 了。</em></p>
-
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://silent-sure.github.io/2026/02/16/YiSi-2025-recap/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -1938,6 +1655,109 @@ A\sube C\land B\sube D\Rightarrow A\times B\sube C\times D.</script></li>
   
   
 
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://silent-sure.github.io/2025/01/28/JiaChen-2024-recap/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="silent-sure">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Silent-Sure">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2025/01/28/JiaChen-2024-recap/" class="post-title-link" itemprop="url">甲辰（2024）年终总结</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2025-01-28 15:29:38" itemprop="dateCreated datePublished" datetime="2025-01-28T15:29:38+08:00">2025-01-28</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2025-05-03 12:39:56" itemprop="dateModified" datetime="2025-05-03T12:39:56+08:00">2025-05-03</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <h3 id="高考"><a href="#高考" class="headerlink" title="高考"></a>高考</h3><p>过完年没几天，高三第二学期就开始了。我的语文和数学都是 100 出头，英语 130+，物理分数取决于难度，预计去高考有 80+，化学和地理都是赋分的，就不估计了，但化学极其差，地理也不好。于是从一开始我每周就会请十来节课的假，在家做语文题数学题什么的。语文非常玄学，通常除作文外能拿到五十几分或六十几分，但有时候能拿到七十几，有时候连五十分都没有。之前定下了一个策略，把那 150 分钟平均分成三块，第一块做语言文字运用、文言文和古诗鉴赏，第二块写作文，第三块写两篇现代文，当然实施起来自然会遇到各种问题，但总体上这个安排比较靠谱，就没改了。数学卷子的结构确定调整了，于是又制定策略，总之就是先把简单的题都做了。其他科目呢，就是各种练习，以及听网课，这里略去不表。</p>
+<p>英语听说考试之前每天都在练，一会儿 18 分一会儿 19 分，考完觉得还好，没有什么大失误。一模前两天发烧了，去考试的第一天喉咙还是不舒服的，但一模大概排在 1300/32000+，作文拿到了 49 分，化学和地理考得还不错。这时候我开始专门练习怎么写好语文作文。我的英语考试扣分的地方基本集中在作文，于是就开始看各种好词好句。与此同时还会做那种非常难的物理题，提高熟练度。这时候要报名强基了，我想着强基就是要冲一把，报了个复旦大学信息与计算科学专业。</p>
+<p>但是二模考砸了，掉到了两千多名。这时离高考还有一个月，学校的周测也改成了周五和周六测所有科目，于是我和班上的许多同学都是每周在周测和讲评的那几天回校，剩下的时间请假在家学习。英语听说考试的成绩出来了，我 19 分，班上除了三个满分的同学之外都是 19 分。一转眼就到了学校的三模，语文破天荒考到了 123 分，心想这么好的状态得保持住。最后一段时间又把更多时间花在了文科上。</p>
+<p>然后就是高考了。</p>
+<p>考完估分 [632, 636]。然后去考复旦的机试。没过。</p>
+<p>6 月 25 日出分了，624，化学和物理的分数估高了。省排名九千多（共 45 万人），大概和二模成绩差不多，一看，没到去年的中大线。那一天我还在考虑大连理工，结果第二天发现大连理工缩招了，那确实上不了了。接下来就是研究中大、华工和厦大的专业组，纠结了三天报华工的 203 还是 204，把我的直觉和统计与概率知识全都用上了，最终还是觉得报 203 更可能成功。厦大这边呢，想了好久六个专业的顺序，最后一小时还用修改的机会加了一重保险。几天之后去考中大的综评，也没过。</p>
+<p>接着便开始了每天上午的微积分学习，以及每天下午的报复性外出游玩。</p>
+<p>7 月 19 日投档线出来了，以半分之差没能上中大，进了厦大。两天后的下午，我在琶洲闲逛时（碰上这里办漫展，周围全是 cosplayer），得知我进了海洋与生态环境类，这下心中的石头才落了地。</p>
+<p>说来奇怪，我现在连一模、二模和三模的语文作文题目都完全忘记了。遗忘是人类的大脑清理垃圾的表现，只是我遗忘的速度让我自己有些震惊。（事实上，上面的排名数据也不保证准确。）至于这种遗忘是好事还是坏事，就见仁见智了。</p>
+<p>不要搞错了：我永远不会赞美、歌颂高三的生活，因为那终究是迫不得已，终究是一种不正常的状态——为了榨出最后一些分数而日复一日地把时间浪费在刷题上。这是在发达的地方；在不发达的地方，高考成为了拘禁和虐待的借口。稍后我还会提这件事。</p>
+<h3 id="暑假"><a href="#暑假" class="headerlink" title="暑假"></a>暑假</h3><p>2024 年的暑假可谓相当充实。我整个暑假都在练习做饭（虽然一个学期过去又不会做了，哈哈），学习了整个大一第一学期要学的微积分，继续学习算法，继续练习英语，坐地铁到处逛，还搬了家。</p>
+<p>被分到了环境与生态学院。在英语分班考中，我以 95.5/100 的成绩顺利进入大学英语（四）课程。扣掉的 4.5 分里有 4 分是听力的分，以后要多练练。</p>
+<h3 id="尝试"><a href="#尝试" class="headerlink" title="尝试"></a>尝试</h3><p>如果要用一个词来总结我的甲辰龙年，那就是“尝试”。</p>
+<p>上半年为了进入一个好大学而尝试各种策略和方法，自不必提。下半年的 9 月，我第一次完整地体验 XCPC 比赛的感觉（虽然那是个单人赛）；10 月，我加入了软件学社；11 月，我参加了大学生数学竞赛，并加入了学校的 XCPC 队；12 月，我参加了 CACC 和 CSP 认证，并入围 CACC 决赛。在实验课上，我尝试了许多以前从来没做过的实验操作，从用移液管移取液体，到戴着手套、拿着小刀解剖乌贼（俗称墨鱼）；为了完成普通生物学、新生研讨课、宜居地球三门课程的小论文时，我尝试读懂《自然》《科学》《细胞》和各个学科分支的顶级期刊中的论文；为了提高我的英语水平，我试着参加了一些英语比赛，成绩有的很好，有的不那么好，但都收获满满；体育课我选了定向越野，虽然以前从来没接触过这项运动，但在这门课里我获得了非常充实愉快的体验。</p>
+<p>将来，当我进入实验室（无论哪一种），为了项目的进度的而焦头烂额，甚至不得不奋战到深夜时，我大概会怀念有时间和精力不断尝试的时光吧。但即便到了那时，到了我知道我要做什么、不再能够——但愿也不再需要——去试各种各样的东西的时候，我也无法与我曾经的尝试切割；因为，我的现在，总是由我过去的一切塑造的。</p>
+<h3 id="博客"><a href="#博客" class="headerlink" title="博客"></a>博客</h3><p>10 月，我正式启用了 2022 年 9 月注册但从来没用过的 GitHub 账号，并将其改名为 silent-sure。（GitHub 用户名不允许重复，因而很难取；但这个用户名的寓意，相信是很明显的。）12 月 10 日，我用 Github Pages + Hexo + Next 搭建了这个博客。除去 MathJax 测试外，这个博客的第一篇文章是 CACC 与 CSP 的游记，第二篇文章是定积分的定义和性质（很遗憾，这一篇的 MathJax 炸了，到现在都没能恢复）。</p>
+<p>我希望，在新的一年里，我能在这个博客中和大家分享更多有意思的东西。</p>
+<h3 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h3><p>（我忍住了，没给小标题加上“快与慢”，哈哈。当然，我也不按那个写。）</p>
+<p>对于一个热爱数学的人来说，思考是经常做的事。例如，11 月学到定积分的时候，我在网上搜到一本 Pete Clark 所著的 <em>Honors Calculus</em>，顺着作者的思路，理解了达布积分和黎曼积分的等价性的证明——而这一切源于我对“闭区间上的连续函数都是可积的”的断言的疑惑。例如，我现在有时候会回顾那些曾经学过的数学知识，例如三角形的面积等于底乘高的一半，然后发现它并不显然的（即使不定义面积，也至少要证明分别取三条边为底算出来的结果是一样的）。</p>
+<p>不过，即使不去思考这种“没用”的东西，也有太多东西需要思考。可能是思考自己现在怎么样；可能是思考接下来要做什么；可能是思考周围的世界是怎样运转的，现在又出了什么问题。人活在世界上，是需要思考的。当然，只有思考是不够的，还得有交流，还得有行动。但如果连思考都没有，后面的一切都无从谈起。</p>
+<p>这里，我要接着谈前面提到的教育问题。12 月曝光的县中学生的悲惨遭遇令人揪心。17、18 岁的青年，正在风华正茂的年纪，却被监禁在自称为学校的场所，一举一动都受到控制，稍不注意就会受到处罚。在一些“学校”，学生们无法在不违反规定的前提下上厕所或洗头；甚至在一些“学校”里，学生们只有在一周一次的“洗澡课”上才被允许洗澡。关键是，在这些“学校”里，上至校长，下至教师，甚至受害者学生自己，都觉得这一切是为了一个正当的目的，即提高分数；而为了实现这个目的，受害者的亲人往往成为加害者。</p>
+<p>这个目的是否正当，以及是否有任何目的能成为虐待学生的理由，暂且不提。一个更基本的事实是，哪怕不考虑手段是否合乎道德与法律，这些手段也无法提高分数；它们只会降低分数。</p>
+<p>没错，这是一个系统性问题。越是系统性的问题，就越需要思考。所幸，许多有识之士已经开始思考这些深层次的问题，例如知乎答主“Thoughts Memo”。但愿希望的微光，能有一星半点，到达高墙之内的黑暗中。</p>
+<p>许多问题，当我们司空见惯时，我们就不愿意思考了。我们放弃思考之日，就是邪恶宣告胜利之时。然而，一旦我们形成了思考的习惯，这就成为了一股强大的力量。就像哈佛大学教授 Micheal Sandel 在政治哲学课程“公正：该如何做是好？”（Justice: What’s the Right Thing to Do?）的最后一节课上说的那样：</p>
+<blockquote>
+<p>I tried to warn you that once the familiar turns strange, once we begin to reflect on our circumstance, it’s never quite the same again. I hope you have, by now, experienced at least a little of this unease, because this is the tension that animates critical reflection, and political improvement, and maybe even the moral life as well. … Why do these arguments keep going, even if they raise questions that are impossible ever finally to resolve? The reason is that we live some answer to these questions all the time. The aim of this course has been to awaken the restlessness of reason, and to see where it might lead. … And if the restlessness continues to afflict you in the days and years to come, then we together have achieved no small thing.</p>
+</blockquote>
+<p>与诸君共勉。</p>
+<h3 id="明天会更好？"><a href="#明天会更好？" class="headerlink" title="明天会更好？"></a>明天会更好？</h3><blockquote>
+<p>唱出你的热情 / 伸出你双手 / 让我拥抱着你的梦<br>让我拥有你真心的面孔<br>让我们的笑容 / 充满着青春的骄傲<br>让我们期待明天会更好<br>——《明天会更好》（罗大佑，1985）</p>
+<p>2024 is the year that half of humanity goes to the polls—and all of humanity will be affected.<br>I stand before you in this whirlwind convinced of two overriding truths.<br>First, the state of our world is unsustainable.<br>We can’t go on like this.<br>And second, the challenges that we face are solvable.<br>But that requires us to make sure the mechanisms of international problem-solving actually solve problems.<br>——联合国秘书长安东尼奥·古特雷斯向联合国大会的报告（2024 年 9 月 24 日）</p>
+</blockquote>
+<p>2024 年必然是世界历史上可圈可点的一年——人类的一半前往投票站（Half of humanity went to the polls；我思前想后还是决定直译）。人们满怀期待地进入这史无前例的一年，带着对更好的明天的憧憬。</p>
+<p>这一年，我也更加关心时事了。一方面，是因为高考之后空闲时间变多了；另一方面，是因为这一年太不寻常。</p>
+<p>当每个人投下自己的一票时，相信也是带着“明天会更好”的渴望的。于是，反现任（anti-incumbent）情绪高涨，许多国家的民众想换人做做看。不过，与此相伴的，是许多波折，以及许多持续到今天的困惑。现在我们可以说明天会更好了吗？不见得。</p>
+<p>我们只好带着今天的一切——憧憬与担忧，兴奋与失落，期待与困惑——走向明天。明天不会太好，但我们仍然要在磕磕绊绊中创造一点一滴的美好。</p>
+<p>说着说着，明天就要来了——</p>
+<p>在这里祝大家蛇年快乐！</p>
+<p><em>2025 年 1 月 28 日</em><br><em>甲辰除夕</em></p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
 
   
   <nav class="pagination">
@@ -2007,7 +1827,7 @@ A\sube C\land B\sube D\Rightarrow A\times B\sube C\times D.</script></li>
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">14</span>
+          <span class="site-state-item-count">13</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
